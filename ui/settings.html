@@ -1,0 +1,68 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SV 2.0 + HD 3D Sprites Settings</title>
+<style>
+  body { font-family: sans-serif; margin: 0; padding: 20px; background: #162238; color: #f4f7fb; font-size: 13px; }
+  h1 { margin: 0 0 14px; font-size: 18px; }
+  h2 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; opacity: .75; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; max-width: 900px; margin: 0 auto; align-items: start; }
+  .card { background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14); border-radius: 10px; padding: 12px 14px; }
+  .card label { display: block; margin: 5px 0; }
+  .card fieldset { border: 0; padding: 0; margin: 4px 0 0 14px; }
+  .card ul { margin: 6px 0 0; padding-left: 18px; }
+  .card input[type=text], #domain, #localurl { width: 150px; }
+  small { opacity: .8; display: block; margin-top: 4px; line-height: 1.35; }
+  .note { max-width: 900px; margin: 0 auto 14px; padding: 10px 14px; border-radius: 8px; background: rgba(254, 214, 2, .14); border: 1px solid rgba(254, 214, 2, .45); color: #fef08a; }
+</style>
+<div class="note">
+  <strong>Tip:</strong> For Trustfall's Scarlet &amp; Violet 2.0 overhaul to render as intended, keep Pokemon Showdown's own theme set to <strong>Light mode</strong> in Showdown's top-right Options menu.
+</div>
+<div class="grid">
+  <div class="card">
+    <h2>Battle Display &amp; 3D Antialiasing</h2>
+    <label><input type="checkbox" id="fullscreenbattle" checked> Fullscreen battles (scaled)</label>
+    <label><input type="checkbox" id="chatdrawer"> Open chat drawer by default</label>
+    <label style="margin-top:6px">AA Gaussian blur: <strong id="aablurval">Off</strong>
+      <input type="range" id="aablur" min="0" max="2.5" step="0.05" value="0" style="width:100%;display:block;margin-top:6px">
+    </label>
+    <small>Applies subtle Gaussian blur to 3D Pokemon sprites and SV battlegrounds to reduce aliasing.</small>
+  </div>
+  <div class="card">
+    <h2>Terastallization</h2>
+    <label><input type="checkbox" id="tera" checked> Terastallize FX</label>
+    <label><input type="checkbox" id="teracache" checked> Cache baked tera sprites</label>
+    <label>Max Forms Cache <input type="number" id="teracachesize" min="6" max="30" step="1" value="12"></label>
+    <small>Caches baked crystal back-sprites in IndexedDB for faster reuse.</small>
+  </div>
+  <div class="card">
+    <h2>Sprite source</h2>
+    <label><input type="checkbox" id="localon"> Use local ani folder</label>
+    <label>Server URL <input id="localurl" value="http://localhost:8765"></label>
+    <small>Tick to load sprites from a local server instead of GitHub, then reload Showdown.</small>
+  </div>
+  <div class="card">
+    <h2>Debug</h2>
+    <label><input type="checkbox" id="cachemenu"> Show cache menu</label>
+    <label><input type="checkbox" id="apngdata"> Show apng data</label>
+    <fieldset id="apngfields">
+      <label><input type="checkbox" value="box"> Sprite box</label>
+      <label><input type="checkbox" value="center"> Middle point</label>
+      <label><input type="checkbox" value="origin"> Origin</label>
+      <label><input type="checkbox" value="highest"> Highest point</label>
+      <label><input type="checkbox" value="hitbox"> Hitbox</label>
+      <label><input type="checkbox" value="hash"> Hash</label>
+      <label><input type="checkbox" value="animation"> Animation name</label>
+    </fieldset>
+  </div>
+  <div class="card" id="cachebox" hidden>
+    <h2>Cache</h2>
+    <div id="caches"></div>
+  </div>
+  <div class="card" id="domainbox">
+    <h2>Custom domains</h2>
+    <input id="domain" placeholder="localhost"> <button id="add">Add</button>
+    <ul id="domains"></ul>
+  </div>
+</div>
+<script src="settings.js"></script>

@@ -1,0 +1,33 @@
+{
+  "schema": "pokehome-showdown-positions",
+  "frame": [
+    640,
+    360
+  ],
+  "hpBars": {
+    "visible": true,
+    "mode": "sprite"
+  },
+  "doubles": {
+    "player": {
+      "cx": 221.6,
+      "bottom": 340.5,
+      "scale": 0.656
+    },
+    "opponent": {
+      "cx": 448.4,
+      "bottom": 155.4,
+      "scale": 0.85
+    },
+    "player2": {
+      "cx": 418.3,
+      "bottom": 340.8,
+      "scale": 0.656
+    },
+    "opponent2": {
+      "cx": 255.5,
+      "bottom": 157.1,
+      "scale": 0.85
+    }
+  }
+}

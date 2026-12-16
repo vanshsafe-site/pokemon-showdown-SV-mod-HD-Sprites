@@ -1,0 +1,77 @@
+{
+  "manifest_version": 3,
+  "name": "Showdown SV 2.0 + HD 3D Sprites",
+  "description": "Pokemon Scarlet & Violet 2.0 graphics overhaul (Trustfall) with Showdown+ HD 3D Pokemon sprites and fullscreen scaling",
+  "version": "2.0",
+  "icons": {
+    "48": "icon.png",
+    "96": "icon.png",
+    "128": "icon.png"
+  },
+  "permissions": [
+    "storage",
+    "scripting",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "*://pokemonshowdown.com/*",
+    "*://*.pokemonshowdown.com/*",
+    "*://psim.us/*",
+    "*://*.psim.us/*",
+    "*://raw.githubusercontent.com/*"
+  ],
+  "optional_host_permissions": [
+    "*://*/*"
+  ],
+  "action": {
+    "default_icon": "icon.png",
+    "default_title": "SV 2.0 + HD Sprites settings"
+  },
+  "background": {
+    "service_worker": "sw.js"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "phd_redirects",
+        "enabled": true,
+        "path": "dnr_rules.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://pokemonshowdown.com/*",
+        "*://*.pokemonshowdown.com/*",
+        "*://psim.us/*",
+        "*://*.psim.us/*"
+      ],
+      "js": [
+        "config.js",
+        "loader.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "config.js",
+        "page.js",
+        "tera-bake.js",
+        "tera.js",
+        "debug.js",
+        "sprites.txt",
+        "render_metadata.json",
+        "doubles.json",
+        "move.json",
+        "ui/*",
+        "fx/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}

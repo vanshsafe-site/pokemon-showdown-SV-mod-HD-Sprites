@@ -1,0 +1,268 @@
+/* Showdown SV 2.0 Fullscreen & Scaling + AA Blur HUD */
+
+#tooltipwrapper {
+  z-index: 99999 !important;
+}
+
+.ps-room.phd-fs-room:not([style*="display: none"]) {
+  position: absolute !important;
+  top: 56px !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  transform: none !important;
+  margin-left: 0 !important;
+  border-left: 0 !important;
+  overflow: hidden !important;
+  background: radial-gradient(circle at 50% 42%, #24334d 0%, #162033 72%, #0d131f 100%) !important;
+  z-index: 15;
+}
+
+body.phd-true-fs .header,
+body.phd-true-fs .maintabbarbottom {
+  display: none !important;
+}
+
+body.phd-true-fs .ps-room.phd-fs-room:not([style*="display: none"]) {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 500 !important;
+}
+
+/* Virtual 960x700 SV 2.0 Canvas */
+.ps-room.phd-fs-room .phd-sv-canvas {
+  position: absolute;
+  width: 960px;
+  height: 700px;
+  transform-origin: top left;
+  overflow: visible;
+}
+
+.ps-room.phd-fs-room .phd-sv-canvas .battle {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 960px !important;
+  height: 700px !important;
+  transform: none !important;
+  overflow: hidden !important;
+  border-radius: 8px;
+}
+
+.ps-room.phd-fs-room .phd-sv-canvas .foehint {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  transform: none !important;
+  pointer-events: none;
+  z-index: 12;
+}
+
+.ps-room.phd-fs-room .phd-sv-canvas .foehint > * {
+  pointer-events: auto;
+}
+
+.ps-room.phd-fs-room .phd-sv-canvas .battle-controls {
+  position: absolute !important;
+  top: 370px !important;
+  left: 0 !important;
+  width: 960px !important;
+  height: 160px !important;
+  transform: translate(0px, 170px) !important;
+}
+
+/* Override Showdown's @media (max-height: 570px) mobile menu hiding when scaled */
+.ps-room.phd-fs-room .movemenu,
+.ps-room.phd-fs-room .switchmenu {
+  display: block !important;
+}
+
+.ps-room.phd-fs-room .battle-chat-toggle {
+  display: none !important;
+}
+
+/* Classic layout restore */
+.ps-room:not(.phd-fs-room) .phd-sv-canvas {
+  display: contents;
+}
+
+/* Chat / Battle Log Drawer */
+.ps-room.phd-fs-room:not(.phd-chat-open) .battle-log,
+.ps-room.phd-fs-room:not(.phd-chat-open) .battle-log-add,
+.ps-room.phd-fs-room:not(.phd-chat-open) .battle-userlist {
+  display: none !important;
+}
+
+.ps-room.phd-fs-room.phd-chat-open .battle-log {
+  display: block !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: auto !important;
+  right: 0 !important;
+  bottom: 42px !important;
+  width: var(--phd-chat-panel-w, 320px) !important;
+  height: auto !important;
+  transform: none !important;
+  z-index: 32;
+  border-left: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: -8px 0 30px rgba(0, 0, 0, 0.38);
+}
+
+.ps-room.phd-fs-room.phd-chat-open .battle-log-add {
+  display: block !important;
+  position: absolute !important;
+  top: auto !important;
+  left: auto !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: var(--phd-chat-panel-w, 320px) !important;
+  transform: none !important;
+  box-sizing: border-box;
+  z-index: 33;
+  border-left: 1px solid rgba(255, 255, 255, 0.16) !important;
+}
+
+.ps-room.phd-fs-room.phd-chat-open .battle-log-add .textbox {
+  width: calc(100% - 16px) !important;
+}
+
+.ps-room.phd-fs-room.phd-chat-open .battle-userlist {
+  display: none !important;
+}
+
+/* Top-Center Floating HUD Toolbar (clears Turn 1 on left & enemy statbar on right) */
+.phd-hud-top {
+  position: absolute;
+  top: 8px;
+  left: calc((100% - var(--phd-chat-dock-w, 0px)) / 2);
+  transform: translateX(-50%);
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 7px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+  transition: left 0.2s ease, opacity 0.2s ease;
+  opacity: 0.85;
+}
+
+.phd-hud-top:hover,
+.phd-hud-top:focus-within {
+  opacity: 1;
+}
+
+.phd-hud-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #f4f7fb !important;
+  font-family: Verdana, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.phd-hud-btn:hover {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border-color: rgba(255, 255, 255, 0.38) !important;
+  color: #ffffff !important;
+}
+
+.phd-hud-btn:active {
+  transform: scale(0.96);
+}
+
+.phd-hud-btn.is-active {
+  background: rgba(56, 189, 248, 0.28) !important;
+  border-color: rgba(56, 189, 248, 0.65) !important;
+  color: #e0f2fe !important;
+}
+
+@media (max-width: 600px) {
+  .phd-hud-top {
+    top: 6px;
+    right: 6px;
+    padding: 4px 6px;
+    gap: 4px;
+  }
+  .phd-hud-btn {
+    padding: 4px 8px;
+    font-size: 10px !important;
+  }
+  .phd-hud-btn .phd-hud-label {
+    display: none;
+  }
+}
+
+/* AA Blur Popover */
+.phd-aa-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.phd-aa-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 220px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  color: #f4f7fb;
+  font-family: Verdana, sans-serif;
+  font-size: 11px;
+  z-index: 60;
+}
+
+.phd-aa-popover[hidden] {
+  display: none !important;
+}
+
+.phd-aa-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.phd-aa-head span:last-child {
+  color: #38bdf8;
+  font-variant-numeric: tabular-nums;
+}
+
+.phd-aa-popover input[type="range"] {
+  width: 100%;
+  margin: 2px 0 4px;
+  accent-color: #38bdf8;
+  cursor: pointer;
+}
+
+.phd-aa-note {
+  font-size: 10px;
+  color: #9fb0c7;
+  line-height: 1.3;
+}
