@@ -1909,11 +1909,18 @@ b {
 /*blue background*/
 .teambuilder-results{
   background: rgba(15, 25, 45, 0.84);
+  top: 256px !important;
   width: auto;
   max-width: 720px;
   min-height: 220px;
   border-radius: 6px;
   border: 1px solid rgba(255, 255, 255, 0.14);
+  z-index: 3 !important;
+}
+
+.teambuilder-pokemon-import {
+  top: 256px !important;
+  z-index: 4 !important;
 }
 ::-webkit-scrollbar {
   width: 6px !important;
@@ -1954,6 +1961,16 @@ b {
   overflow: auto;
   position: relative;
   z-index: 1 !important;
+}
+
+.teamchartbox.individual {
+  position: absolute !important;
+  top: 42px !important;
+  bottom: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+  margin-top: 0 !important;
+  z-index: 2 !important;
 }
 
 .ps-room[id="room-teambuilder"] {
