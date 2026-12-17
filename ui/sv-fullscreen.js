@@ -255,12 +255,30 @@
     }
   }
 
+  function normalizeSwitchHpBars(roomEl) {
+    roomEl.querySelectorAll(".switchmenu button .hpbar > span").forEach((fill) => {
+      const w = fill.style.width || "";
+      if (w.endsWith("px")) {
+        const px = parseFloat(w);
+        if (Number.isFinite(px)) {
+          const pct = Math.max(2, Math.min(100, Math.round((px / 92) * 100)));
+          fill.style.width = pct + "%";
+        }
+      }
+    });
+  }
+
   function setupBattleRoom(roomEl) {
     if (observedRooms.has(roomEl)) return;
     if (!roomEl.querySelector(".battle")) return;
     observedRooms.add(roomEl);
     ensureCanvasWrapper(roomEl);
     ensureHudToolbar(roomEl);
+    const controlsEl = roomEl.querySelector(".battle-controls");
+    if (controlsEl) {
+      new MutationObserver(() => normalizeSwitchHpBars(roomEl)).observe(controlsEl, { childList: true, subtree: true });
+      normalizeSwitchHpBars(roomEl);
+    }
     new ResizeObserver(() => layoutRoom(roomEl)).observe(roomEl);
     layoutRoom(roomEl);
   }
