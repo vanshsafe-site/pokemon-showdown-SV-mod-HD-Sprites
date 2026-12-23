@@ -322,7 +322,7 @@
   // SV 2.0 stage sprite scale & ground-anchor offsets (in 640x360 virtual stage coords, scaled 1.5x onto 960x540 SV battlefield)
   // Keeps sprites crisp (near 1:1 native APNG pixels on desktop screens) and grounded on SV terrain
   const SINGLE_SCALE = { front: 0.56, back: 0.48 };
-  const SINGLE_SHIFT = { front: { x: -14, y: 20 }, back: { x: -2, y: -8 } };
+  const SINGLE_SHIFT = { front: { x: -14, y: -4 }, back: { x: -2, y: -8 } };
   const SHORT_HEIGHT = 70;
   const SHORT_LIFT = 0;
 
