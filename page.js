@@ -319,12 +319,15 @@
   window.__phdActionUrl = actionUrl;
   window.__phdPlacementOf = placementOf;
 
-  // Some sprites get blocked by HP bar so we move them a bit upward (only Player side as opponent's hp bar can't obscure their pokemon)
+  // SV 2.0 stage sprite scale & ground-anchor offsets (in 640x360 virtual stage coords, scaled 1.5x onto 960x540 SV battlefield)
+  // Keeps sprites crisp (near 1:1 native APNG pixels on desktop screens) and grounded on SV terrain
+  const SINGLE_SCALE = { front: 0.56, back: 0.48 };
+  const SINGLE_SHIFT = { front: { x: -14, y: 20 }, back: { x: -2, y: -8 } };
   const SHORT_HEIGHT = 70;
-  const SHORT_LIFT = 40;
+  const SHORT_LIFT = 0;
 
   // Doubles needs a lot of space so sprites get shrunk slightly
-  const MULTI_SCALE = 0.85;
+  const MULTI_SCALE = 0.50;
 
   const STAGE_WIDTH = 640;
   const ICON_SCALE = 2, ICON_GAP = 10, ICON_W = 40, ICON_H = 30;
@@ -1122,12 +1125,19 @@
           cx = mine.cx + anim.x;
           cy = mine.bottom + slotY - mine.h / 2 + anim.y;
         } else {
-          width = place.w * grow; height = place.h * tall;
-          cx = place.x + place.w / 2 + anim.x;
-          cy = place.y + place.h / 2 + anim.y;
+          const isFront = obj.__phdFront !== undefined ? obj.__phdFront : !/-back(?:-[a-z]+)?\.gif/i.test(obj.url || "");
+          const s = isFront ? SINGLE_SCALE.front : SINGLE_SCALE.back;
+          const shift = isFront ? SINGLE_SHIFT.front : SINGLE_SHIFT.back;
+          const origin = place.origin && pointOf(place.origin);
+          const ox = (origin && Number.isFinite(origin[0])) ? origin[0] : (place.x + place.w / 2);
+          const oy = (origin && Number.isFinite(origin[1])) ? origin[1] : (place.y + place.h);
+          width = place.w * s * grow;
+          height = place.h * s * tall;
+          cx = ox + shift.x + (place.x + place.w / 2 - ox) * s + anim.x;
+          cy = oy + shift.y + (place.y + place.h / 2 - oy) * s + anim.y;
         }
         const content = obj.__phdFront === false ? hitboxes[actionUrl({ sp: obj }, "")] : null;
-        if (content && content.h * height < SHORT_HEIGHT) cy -= SHORT_LIFT;
+        if (SHORT_LIFT && content && content.h * height < SHORT_HEIGHT) cy -= SHORT_LIFT;
         return Object.assign({}, css, { left: Math.round(cx - width / 2), top: Math.round(cy - height / 2), width: Math.round(width), height: Math.round(height) });
       } catch (e) { console.warn("[phd]", e); return css; }
     };

@@ -117,13 +117,30 @@
 
     const availW = Math.max(240, roomW - chatDockW);
     const availH = Math.max(180, roomH);
-    const scale = Math.max(0.32, Math.min(availW / CANVAS_W, availH / CANVAS_H));
-    const left = Math.round((availW - CANVAS_W * scale) / 2);
-    const top = Math.round((availH - CANVAS_H * scale) / 2);
+    const wideHud = availW >= 1040 && (availW / availH) >= 1.5;
+    roomEl.classList.toggle("phd-wide-hud", wideHud);
 
-    canvas.style.left = left + "px";
-    canvas.style.top = top + "px";
-    canvas.style.transform = `scale(${scale})`;
+    if (wideHud) {
+      if (controlsEl && controlsEl.parentNode === canvas) roomEl.appendChild(controlsEl);
+      const hudW = Math.round(Math.min(340, Math.max(260, availW * 0.24)));
+      roomEl.style.setProperty("--phd-hud-w", hudW + "px");
+      const stageAvailW = Math.max(240, availW - hudW);
+      const scale = Math.max(0.32, Math.min(stageAvailW / 960, availH / 540));
+      const left = Math.round((stageAvailW - 960 * scale) / 2);
+      const top = Math.round((availH - 540 * scale) / 2);
+      canvas.style.left = left + "px";
+      canvas.style.top = top + "px";
+      canvas.style.transform = `scale(${scale})`;
+    } else {
+      if (controlsEl && controlsEl.parentNode !== canvas) canvas.appendChild(controlsEl);
+      roomEl.style.removeProperty("--phd-hud-w");
+      const scale = Math.max(0.32, Math.min(availW / CANVAS_W, availH / CANVAS_H));
+      const left = Math.round((availW - CANVAS_W * scale) / 2);
+      const top = Math.round((availH - CANVAS_H * scale) / 2);
+      canvas.style.left = left + "px";
+      canvas.style.top = top + "px";
+      canvas.style.transform = `scale(${scale})`;
+    }
 
     updateHudButtons(roomEl);
   }

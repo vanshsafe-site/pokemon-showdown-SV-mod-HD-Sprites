@@ -91,6 +91,114 @@ body.phd-true-fs .ps-room.phd-fs-room:not([style*="display: none"]) {
   display: contents;
 }
 
+/* 16:9 Widescreen Side-HUD: keep 960x540 stage & sprites intact, dock Battle HUD on the right */
+.ps-room.phd-fs-room.phd-wide-hud .phd-sv-canvas {
+  width: 960px;
+  height: 540px;
+}
+
+.ps-room.phd-fs-room.phd-wide-hud .phd-sv-canvas .battle {
+  height: 540px !important;
+}
+
+.ps-room.phd-fs-room.phd-wide-hud .battle-controls {
+  position: absolute !important;
+  top: 0 !important;
+  left: auto !important;
+  right: var(--phd-chat-dock-w, 0px) !important;
+  bottom: 0 !important;
+  width: var(--phd-hud-w, 300px) !important;
+  height: auto !important;
+  transform: none !important;
+  background: linear-gradient(180deg, rgba(18, 29, 48, 0.96) 0%, rgba(12, 20, 35, 0.98) 100%) !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-sizing: border-box !important;
+  padding: 16px 14px 18px !important;
+  overflow-y: auto !important;
+  z-index: 25 !important;
+}
+
+.ps-room.phd-fs-room.phd-wide-hud .battle-controls .controls {
+  position: static !important;
+  width: 100% !important;
+  transform: none !important;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ps-room.phd-fs-room.phd-wide-hud .battle-controls .whatdo {
+  position: static !important;
+  transform: none !important;
+  width: 100% !important;
+  text-align: left !important;
+  font-size: 13pt !important;
+  margin-bottom: 2px;
+}
+
+.ps-room.phd-fs-room.phd-wide-hud .battle-controls .movemenu {
+  position: static !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  width: 100% !important;
+  height: auto !important;
+}
+
+.ps-room.phd-fs-room.phd-wide-hud .battle-controls .movemenu button {
+  position: static !important;
+  transform: none !important;
+  width: 100% !important;
+  height: 44px !important;
+  padding: 4px 14px 4px 36px !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  font-size: 12pt !important;
+}
+
+.ps-room.phd-fs-room.phd-wide-hud .battle-controls .movemenu button small.pp {
+  position: static !important;
+  translate: none !important;
+  margin-left: auto;
+}
+
+.ps-room.phd-fs-room.phd-wide-hud .battle-controls .switchmenu {
+  position: static !important;
+  transform: none !important;
+  width: 100% !important;
+  height: auto !important;
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px !important;
+  margin-top: 6px;
+}
+
+.ps-room.phd-fs-room.phd-wide-hud .battle-controls .switchmenu button {
+  transform: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+.ps-room.phd-fs-room.phd-wide-hud .battle-controls .megaevo {
+  position: static !important;
+  transform: scale(0.55) !important;
+  transform-origin: top left !important;
+  margin-bottom: -100px !important;
+}
+
+.ps-room.phd-fs-room.phd-wide-hud .battle-controls .timerbutton {
+  position: static !important;
+  transform: none !important;
+  width: 100% !important;
+  margin-top: 8px !important;
+}
+
+.ps-room.phd-fs-room.phd-wide-hud .phd-hud-top {
+  left: calc((100% - var(--phd-chat-dock-w, 0px) - var(--phd-hud-w, 0px)) / 2);
+}
+
 /* Chat / Battle Log Drawer */
 .ps-room.phd-fs-room:not(.phd-chat-open) .battle-log,
 .ps-room.phd-fs-room:not(.phd-chat-open) .battle-log-add,
